@@ -1,0 +1,175 @@
+{
+	"info": {
+		"_postman_id": "e789c115-d90b-4819-aec8-d67e4c30bfa3",
+		"name": "API Users Paginado",
+		"description": "Colección para probar la API de usuarios con paginación e imágenes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36660539",
+		"_collection_link": "https://red-rocket-873826.postman.co/workspace/ejemplos~6bea4e68-5ed0-4cf4-a4cb-b4a35dc9e4c2/collection/36660539-e789c115-d90b-4819-aec8-d67e4c30bfa3?action=share&source=collection_link&creator=36660539"
+	},
+	"item": [
+		{
+			"name": "Listar usuarios (paginado)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-users-paginado.onrender.com/users",
+					"protocol": "https",
+					"host": [
+						"api-users-paginado",
+						"onrender",
+						"com"
+					],
+					"path": [
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener usuario por id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api-users-paginado.onrender.com/users/1",
+					"protocol": "https",
+					"host": [
+						"api-users-paginado",
+						"onrender",
+						"com"
+					],
+					"path": [
+						"users",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "first_name",
+							"value": "Juan",
+							"type": "text"
+						},
+						{
+							"key": "last_name",
+							"value": "Pérez",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "juan.perez@example.com",
+							"type": "text"
+						},
+						{
+							"key": "avatar",
+							"value": "",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api-users-paginado.onrender.com/users",
+					"protocol": "https",
+					"host": [
+						"api-users-paginado",
+						"onrender",
+						"com"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar usuario",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "first_name",
+							"value": "Juan Modificado",
+							"type": "text"
+						},
+						{
+							"key": "last_name",
+							"value": "Pérez",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "juan.perez@example.com",
+							"type": "text"
+						},
+						{
+							"key": "avatar",
+							"type": "file",
+							"src": "c:\\Users\\DIYE\\Pictures\\avion.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://api-users-paginado.onrender.com/users/1",
+					"protocol": "https",
+					"host": [
+						"api-users-paginado",
+						"onrender",
+						"com"
+					],
+					"path": [
+						"users",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar usuario",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "https://api-users-paginado.onrender.com/users/1",
+					"protocol": "https",
+					"host": [
+						"api-users-paginado",
+						"onrender",
+						"com"
+					],
+					"path": [
+						"users",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
