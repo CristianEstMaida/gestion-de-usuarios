@@ -1,0 +1,182 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #3f51b5;
+  font-family: 'Open Sans', sans-serif;
+  color: #f0f0f0;
+  padding: 20px;
+}
+
+/* Contenedor principal */
+#contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Formulario de alta */
+#userForm {
+  background: #e8eaf6;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+  color: #333;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#userForm h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  text-align: center;
+}
+
+#userForm input[type="text"],
+#userForm input[type="email"],
+#userForm input[type="file"] {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+#userForm button {
+  background-color: #4caf50;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+
+#userForm button:hover {
+  background-color: #388e3c;
+}
+
+/* Listado y usuario seleccionado en fila */
+#listadoUsuarios {
+  margin-top: 20px;
+}
+
+#listado {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#listado th,
+#listado td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+#listado thead {
+  background-color: #607d8b;
+  color: #fff;
+}
+
+#listado tbody tr:hover {
+  background-color: #c5cae9;
+  color: #000;
+}
+
+#listado td img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Paginación */
+#paginacion {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.anterior, .siguiente {
+  width: 120px;
+  padding: 10px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #fff;
+}
+
+.anterior {
+  background-color: #f44336;
+}
+
+.siguiente {
+  background-color: #4caf50;
+}
+
+.anterior:hover {
+  background-color: #d32f2f;
+}
+
+.siguiente:hover {
+  background-color: #388e3c;
+}
+
+/* Usuario seleccionado */
+#formUsuario {
+  background-color: #e8eaf6;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  color: #333;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#formUsuario h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  text-align: center;
+}
+
+#formUsuario input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+#formUsuario img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 10px auto;
+}
+
+/* Enlaces de ID */
+.link-id {
+  color: #3f51b5;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-id:hover {
+  color: #1a237e;
+  background-color: #c5cae9;
+}
+
