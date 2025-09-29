@@ -5,10 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestión de Usuarios</title>
   <link rel="stylesheet" href="css/estilo.css" />
+  <style>
+    body { font-family: Arial, sans-serif; }
+    #contenedor { max-width: 900px; margin: auto; padding: 20px; }
+    form, table, #formUsuario { margin-bottom: 30px; }
+    input, button { margin: 5px; padding: 8px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    img { border-radius: 50%; }
+    #btnEditar, #btnEliminar {
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #btnEditar { background-color: #007bff; color: white; }
+    #btnEliminar { background-color: #dc3545; color: white; }
+  </style>
 </head>
 <body>
   <div id="contenedor">
-    
+
     <form id="userForm">
       <h2>Agregar nuevo usuario</h2>
       <input type="text" name="first_name" placeholder="Nombre" required />
@@ -30,8 +47,7 @@
             <th>Avatar</th>
           </tr>
         </thead>
-        <tbody>
-        </tbody>
+        <tbody></tbody>
       </table>
     </div>
 
@@ -47,10 +63,13 @@
       <input type="text" id="inputNombre" placeholder="Nombre" />
       <input type="text" id="inputApellido" placeholder="Apellido" />
       <input type="text" id="inputCorreo" placeholder="Correo" />
+      <button id="btnEditar">Editar Usuario</button>
+      <button id="btnEliminar">Eliminar Usuario</button>
     </div>
 
   </div>
 
-  <script src="functions.js"></script>
+  <script src="functions.js">
+  </script>
 </body>
 </html>

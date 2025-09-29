@@ -9,6 +9,7 @@ const manejadorFetch = async (url, options) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   listarUsuarios(paginaActual);
+  ocultarBotonesEdicion();
 
   document.querySelector(".anterior").addEventListener("click", () => {
     if (paginaActual > 1) {
@@ -34,9 +35,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const data = await res.json();
       alert("Usuario agregado");
+      e.target.reset();
       listarUsuarios(paginaActual);
     } catch (err) {
       alert("Error al agregar usuario: " + err.message);
+    }
+  });
+
+  document.querySelector("#btnEditar").addEventListener("click", async () => {
+    const id = document.querySelector("#inputId").value;
+    const nombre = document.querySelector("#inputNombre").value;
+    const apellido = document.querySelector("#inputApellido").value;
+    const correo = document.querySelector("#inputCorreo").value;
+
+    if (!id) {
+      alert("Seleccioná un usuario antes de editar.");
+      return;
+    }
+
+    try {
+      const res = await manejadorFetch(`${API_URL}/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          first_name: nombre,
+          last_name: apellido,
+          email: correo
+        })
+      });
+
+      const data = await res.json();
+      alert("Usuario editado correctamente");
+      limpiarFormularioUsuario();
+      ocultarBotonesEdicion();
+      listarUsuarios(paginaActual);
+    } catch (err) {
+      alert("Error al editar usuario: " + err.message);
+    }
+  });
+
+  document.querySelector("#btnEliminar").addEventListener("click", async () => {
+    const id = document.querySelector("#inputId").value;
+
+    if (!id) {
+      alert("Seleccioná un usuario antes de eliminar.");
+      return;
+    }
+
+    if (!confirm("¿Estás seguro de que querés eliminar este usuario?")) return;
+
+    try {
+      const res = await manejadorFetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+      });
+
+      if (res.ok) {
+        alert("Usuario eliminado correctamente");
+        limpiarFormularioUsuario();
+        ocultarBotonesEdicion();
+        listarUsuarios(paginaActual);
+      }
+    } catch (err) {
+      alert("Error al eliminar usuario: " + err.message);
     }
   });
 });
@@ -58,7 +120,7 @@ function armarListadoHTML(usuarios) {
       <td>${usuario.email}</td>
       <td>${usuario.first_name}</td>
       <td>${usuario.last_name}</td>
-      <td><img src="${usuario.avatar}" alt="Avatar de ${usuario.first_name}" width="75" height="75" style="border-radius:50%;"></td>
+      <td><img src="${usuario.avatar}" alt="Avatar de ${usuario.first_name}" width="75" height="75"></td>
     </tr>
   `).join("");
 }
@@ -71,7 +133,6 @@ document.addEventListener("click", async (e) => {
     try {
       const res = await manejadorFetch(`${API_URL}/${id}`);
       const data = await res.json();
-      console.log(data);
       mostrarUsuario(data.data);
     } catch (err) {
       alert("Error al cargar usuario: " + err.message);
@@ -85,5 +146,23 @@ function mostrarUsuario(usuario) {
   document.querySelector("#inputApellido").value = usuario.last_name;
   document.querySelector("#inputCorreo").value = usuario.email;
   document.querySelector("#avatar").src = usuario.avatar || "img/utnLogo.png";
+  mostrarBotonesEdicion();
 }
 
+function limpiarFormularioUsuario() {
+  document.querySelector("#inputId").value = "";
+  document.querySelector("#inputNombre").value = "";
+  document.querySelector("#inputApellido").value = "";
+  document.querySelector("#inputCorreo").value = "";
+  document.querySelector("#avatar").src = "img/utnLogo.png";
+}
+
+function ocultarBotonesEdicion() {
+  document.querySelector("#btnEditar").style.display = "none";
+  document.querySelector("#btnEliminar").style.display = "none";
+}
+
+function mostrarBotonesEdicion() {
+  document.querySelector("#btnEditar").style.display = "inline-block";
+  document.querySelector("#btnEliminar").style.display = "inline-block";
+}
